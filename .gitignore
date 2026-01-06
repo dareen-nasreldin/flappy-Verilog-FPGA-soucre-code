@@ -1,0 +1,65 @@
+--- Quartus Compilation & Temporary Files ---
+
+db/
+incremental_db/
+simulation/
+greybox_tmp/
+hps_isw_handoff/
+sys/
+
+--- Handle Output Files (The Tricky Part) ---
+
+Ignore everything inside the output_files folder...
+
+output_files/*
+
+...BUT explicitly KEEP .sof files (SRAM Object Files)
+
+!output_files/*.sof
+
+...AND keep the folder itself so git can look inside
+
+!output_files/
+
+--- Quartus User-Specific Settings ---
+
+*.qws
+
+--- Backup and Autosave Files ---
+
+*.bak
+*.orig
+*.rej
+*~
+
+--- Report and Log Files ---
+
+*.done
+*.rpt
+*.summary
+*.smsg
+*.pin
+*.jam
+*.jbc
+*.hif
+*.mm
+*.map
+*.jdi
+*.qmsg
+*.qte
+
+Specific junk text files from Quartus (BUT keep your own .txt files!)
+
+c5_pin_model_dump.txt
+final_flappy_description.txt
+
+--- Programmer Files ---
+
+We removed *.sof from here so it gets tracked.
+
+*.pof
+
+--- OS Junk Files ---
+
+.DS_Store
+Thumbs.db
